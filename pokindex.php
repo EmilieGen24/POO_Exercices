@@ -9,11 +9,13 @@
 </head>
 <body>
     <?php
-    $pikatchu = new Pokemon ("pikatchu", 250, "feu", 10);
+    $bulbizarre = new Pokemon ("bulbizarre", 50, "plante", 70, 2);
+    $salameche = new Pokemon ("salameche", 30, "feu", 70, 2);
+    $carapuce = new Pokemon ("salameche", 20, "eau", 70, 2);
+    $chenipan = new Pokemon ("chenipan", 20, "insecte", 50, 2);
 
-    $pikatchu->setPokedex();
-
-    echo $pikatchu->getPokedex();
+    $bulbizarre->pokedex();
+    echo "Le Pokemon";
 
     ?>
     

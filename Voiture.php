@@ -8,15 +8,17 @@ class Voiture {
     private $km;
     private $essence;
     private $phare;
-    private $tdbord;
+    private $compteur;
+    private $reservoir;
 
-    public function __construct($couleur="blanche",$nbPortes=3, $km=0, $essence=0, $phare="allumer", $tdbord=""){
+    public function __construct($couleur="blanche",$nbPortes=3, $km=0, $essence=50, $phare="allumés", $compteur="0", $reservoir=100){
         $this->couleur = $couleur;
         $this->nbPortes = $nbPortes;
         $this->km = $km;
         $this->essence = $essence;
         $this->phare = $phare;
-        $this->tdbord = $tdbord;
+        $this->compteur = $compteur;
+        $this->reservoir = $reservoir;
     }
 
     // GETTER 
@@ -61,25 +63,44 @@ class Voiture {
         $this->phare = $feu;
     }
     // GETTER 
-    public function getTableau(){
-        return $this->phare;
-        return $this->essence;
+    public function getCompteur(){
+        return $this->compteur;
     }
     // SETTER 
-    public function setTableau($tdbord){
-        $this->phare = $tdbord;
-        $this->essence = $tdbord;
+    public function setCompteur($compteur){
+        $this->compteur = $compteur;
+    }
+    // GETTER 
+    public function getReservoir(){
+        return $this->reservoir;
+    }
+    // SETTER 
+    public function setReservoir($reservoir){
+        $this->reservoir = $reservoir;
     }
 
-
-
-    
-    public function rouler(){
-        // $this remplace la variable
-        echo "La voiture " . $this->couleur  . " a roulé " . $this->km ;
+    // Fonction rouler
+    public function rouler($km){
+        $this->compteur +=$km;
+        
+    }
+    // Fonction allumer les phares
+    public function allumerFeu(){
+        $this->phare == true;
     }
 
-    
+    // Fonction afficher tableau de bord
+    public function tdBord(){
+        echo $this->essence;
+        echo $this->reservoir;
+        echo $this->phare;
+        echo $this->compteur;
+    }
+
+    // Fonction faire le plein
+    public function fairePlein(){
+        $this->essence == $this->reservoir;
+    }
 
     
     

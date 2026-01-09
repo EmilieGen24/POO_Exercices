@@ -1,4 +1,5 @@
 <?php include("Voiture.php"); ?>
+<?php include("Pokemon.php"); ?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -10,37 +11,38 @@
 <body>
 
     <?php
-    // on crée la donnée
+
+    // Exercicen VOITURE
     $clio = new Voiture("verte", 5, 60, 50);
-    $mustang = new Voiture ();
-   
-    // En public : $clio->couleur="rouge";
-    // En public : $clio->nbPortes=3;
-
-    // En private :
-    
-    $clio->setCouleur("verte");
-    $clio->setNbPortes(5);
-    $clio->setKm(20);
-    $clio->setEssence(45);
-    $clio->setFeu("allumer");
-    $clio->setTableau("allumer");
-
-
-    
-
+  
     echo "La voiture est " . $clio->getCouleur() . " avec " . $clio->getNbPortes() . " portes" . " a roulé " . $clio->getKm() . " km";
     echo "<br>";
     echo $clio->getEssence();
     echo "<br>";
     echo "Les feux sont " . $clio->getFeu();
     echo "<br>";
-    echo $clio->getTableau();
-
-    // echo "La voiture est " . $mustang->couleur . " et elle a " . $mustang->nbPortes . " portes" ;
     
     // On appelle la fonction
-    // $clio->rouler();
+    $clio->rouler(45);
+    $clio->allumerFeu();
+    $clio->tdBord();
+    $clio->fairePlein();
+    echo "<br>";
+
+    // Exercicen VOITURE
+    $bulbizarre = new Pokemon ("bulbizarre", 50, "plante", 70, 2);
+    $salameche = new Pokemon ("salameche", 30, "feu", 70, 2);
+    $carapuce = new Pokemon ("salameche", 20, "eau", 70, 2);
+    $chenipan = new Pokemon ("chenipan", 20, "insecte", 50, 2);
+
+    
+   $bulbizarre->pokedex();
+   $bulbizarre->attaque($carapuce);
+
+//    arene($bulbizarre,$carapuce);
+
+
+
     
     
     ?>
